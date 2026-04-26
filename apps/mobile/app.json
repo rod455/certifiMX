@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "CertifiMX",
+    "slug": "certifimx",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "certifimx",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": false,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0A0E27"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "mx.certifimx.app",
+      "buildNumber": "1",
+      "deploymentTarget": "14.0"
+    },
+    "android": {
+      "package": "mx.certifimx.app",
+      "versionCode": 1,
+      "minSdkVersion": 26,
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0E27"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "origin": false
+      }
+    }
+  }
+}

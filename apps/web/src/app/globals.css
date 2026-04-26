@@ -1,0 +1,120 @@
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-muted: #eef1f6;
+  --border: #dce0e8;
+  --text: #0a0e27;
+  --text-muted: #5a6275;
+  --primary: #0046ad;
+  --success: #0e9f6e;
+  --warning: #f0a000;
+  --danger: #d9342b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0e27;
+    --surface: #141a36;
+    --surface-muted: #1c2347;
+    --border: #2a3158;
+    --text: #f4f6fb;
+    --text-muted: #9ba4bd;
+    --primary: #5b8def;
+    --success: #34d399;
+    --warning: #facc15;
+    --danger: #f87171;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 600;
+}
+
+.btn.secondary {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-links {
+  display: flex;
+  gap: 18px;
+}
+
+.brand { font-weight: 700; font-size: 18px; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.badge.success { background: rgba(14,159,110,0.12); color: var(--success); }
+.badge.warning { background: rgba(240,160,0,0.12); color: var(--warning); }
