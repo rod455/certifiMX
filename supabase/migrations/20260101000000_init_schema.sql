@@ -3,8 +3,8 @@
 
 set search_path = public;
 
-create extension if not exists "uuid-ossp";
-create extension if not exists "pgcrypto";
+-- Supabase already provides pgcrypto; keep idempotent.
+create extension if not exists "pgcrypto" with schema extensions;
 
 -- =====================================================================
 -- USERS (extends auth.users)
@@ -50,7 +50,7 @@ create table public.figuras (
 -- MODULOS (por figura, com peso oficial)
 -- =====================================================================
 create table public.modulos (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   figura_id smallint not null references public.figuras(id) on delete cascade,
   codigo text not null,
   nome text not null,
@@ -69,7 +69,7 @@ create index modulos_figura_idx on public.modulos(figura_id);
 create type questao_status as enum ('ativa','rascunho','aposentada');
 
 create table public.questoes (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   modulo_id uuid not null references public.modulos(id) on delete restrict,
   enunciado text not null,
   alternativas jsonb not null,
@@ -95,7 +95,7 @@ create index questoes_tags_idx on public.questoes using gin(tags);
 create type contexto_resposta as enum ('diagnostico','pratica_livre','pratica_modulo','simulado','revisao_erros');
 
 create table public.respostas_usuario (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   questao_id uuid not null references public.questoes(id) on delete restrict,
   modulo_id uuid not null references public.modulos(id) on delete restrict,
@@ -118,7 +118,7 @@ create index respostas_simulado_idx on public.respostas_usuario(tentativa_simula
 -- SIMULADOS (templates de exames completos)
 -- =====================================================================
 create table public.simulados (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   figura_id smallint not null references public.figuras(id) on delete cascade,
   numero smallint not null,
   nome text not null,
@@ -134,7 +134,7 @@ create table public.simulados (
 create index simulados_figura_idx on public.simulados(figura_id);
 
 create table public.tentativas_simulado (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   simulado_id uuid not null references public.simulados(id) on delete restrict,
   iniciado_em timestamptz not null default now(),
@@ -156,7 +156,7 @@ create index tentativas_simulado_idx on public.tentativas_simulado(simulado_id);
 -- ROADMAPS (plano de estudo personalizado)
 -- =====================================================================
 create table public.roadmaps (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
   figura_id smallint not null references public.figuras(id),
   data_exame date not null,
@@ -180,7 +180,7 @@ create index roadmaps_user_idx on public.roadmaps(user_id, created_at desc);
 create type tipo_conteudo as enum ('resumo','glossario','video_hp17bii','armadilha','formula');
 
 create table public.modulos_conteudo (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   modulo_id uuid references public.modulos(id) on delete cascade,
   figura_id smallint references public.figuras(id) on delete cascade,
   tipo tipo_conteudo not null,
@@ -202,7 +202,7 @@ create type plano_tipo as enum ('free','trial','mensal','trimestral','semestral'
 create type assinatura_status as enum ('ativa','cancelada','expirada','pausada','em_atraso');
 
 create table public.assinaturas (
-  id uuid primary key default uuid_generate_v4(),
+  id uuid primary key default gen_random_uuid(),
   user_id uuid not null unique references auth.users(id) on delete cascade,
   plano plano_tipo not null default 'free',
   status assinatura_status not null default 'ativa',
