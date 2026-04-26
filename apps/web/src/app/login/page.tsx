@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { getSupabaseBrowser } from '@/lib/supabase-browser';
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const next = params.get('next') ?? '/dashboard';
@@ -29,34 +29,42 @@ export default function LoginPage() {
   }
 
   return (
+    <form onSubmit={onSubmit} className="grid" style={{ marginTop: 16 }}>
+      <input
+        className="input"
+        type="email"
+        placeholder="Correo electrónico"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <input
+        className="input"
+        type="password"
+        placeholder="Contraseña"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        required
+      />
+      {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
+      <button className="btn" disabled={submitting}>
+        {submitting ? 'Entrando…' : 'Entrar'}
+      </button>
+      <Link href="/sign-up" className="muted" style={{ textAlign: 'center' }}>
+        ¿No tienes cuenta? Crea una
+      </Link>
+    </form>
+  );
+}
+
+export default function LoginPage() {
+  return (
     <div className="container" style={{ maxWidth: 420 }}>
       <h1>Iniciar sesión</h1>
       <p className="muted">La web es exclusiva para suscriptores premium.</p>
-      <form onSubmit={onSubmit} className="grid" style={{ marginTop: 16 }}>
-        <input
-          className="input"
-          type="email"
-          placeholder="Correo electrónico"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          className="input"
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        {error && <div style={{ color: 'var(--danger)' }}>{error}</div>}
-        <button className="btn" disabled={submitting}>
-          {submitting ? 'Entrando…' : 'Entrar'}
-        </button>
-        <Link href="/sign-up" className="muted" style={{ textAlign: 'center' }}>
-          ¿No tienes cuenta? Crea una
-        </Link>
-      </form>
+      <Suspense fallback={<div className="muted" style={{ marginTop: 16 }}>Cargando…</div>}>
+        <LoginForm />
+      </Suspense>
     </div>
   );
 }

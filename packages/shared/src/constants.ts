@@ -46,8 +46,6 @@ export const FIGURAS_AMIB = [
   },
 ] as const;
 
-export type FiguraId = (typeof FIGURAS_AMIB)[number]['id'];
-
 export const PRECOS_MXN = {
   mensal: 149,
   trimestral: 399,
