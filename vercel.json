@@ -3,5 +3,5 @@
   "framework": "nextjs",
   "installCommand": "corepack enable && corepack prepare pnpm@9.7.0 --activate && pnpm install --no-frozen-lockfile",
   "buildCommand": "pnpm --filter @certifimx/web... build",
-  "outputDirectory": "apps/web/.next"
+  "outputDirectory": ".next"
 }
