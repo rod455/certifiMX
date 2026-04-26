@@ -71,68 +71,52 @@ insert into public.modulos (figura_id, codigo, nome, peso_exame, ordem) values
 on conflict (figura_id, codigo) do nothing;
 
 -- =====================================================================
--- QUESTÕES DE AMOSTRA (Figura 3 / Marco Normativo)
+-- QUESTÕES DE AMOSTRA
 -- Material original 100% escrito do zero — não copiado de banca oficial.
 -- =====================================================================
-with m as (
-  select id from public.modulos where codigo = 'F3-M2' limit 1
-)
-insert into public.questoes (modulo_id, enunciado, alternativas, resposta_correta, explicacao, dificuldade, tags, status)
-select m.id,
-       '¿Cuál es la autoridad encargada de regular y supervisar a las casas de bolsa en México?',
-       '["Banco de México", "CNBV", "AMIB", "BMV"]'::jsonb,
-       1,
-       'La Comisión Nacional Bancaria y de Valores (CNBV) es la autoridad reguladora del mercado de valores y supervisa a casas de bolsa, bolsas y demás participantes.',
-       2, array['cnbv','regulacion'], 'ativa'
-from m
-union all
-select m.id,
-       'Conforme a la Ley del Mercado de Valores, ¿qué es una emisora?',
-       '["Cualquier empresa con accionistas", "Persona moral cuyas acciones cotizan en bolsa", "Casa de bolsa autorizada", "Fondo de inversión"]'::jsonb,
-       1,
-       'Una emisora es la persona moral cuyos valores son objeto de oferta pública e inscritos en el Registro Nacional de Valores.',
-       3, array['emisoras','lmv'], 'ativa'
-union all
-select m.id,
-       'INDEVAL es responsable principalmente de:',
-       '["Emitir CETES", "Custodia y liquidación de valores", "Calificar emisiones", "Supervisar bancos"]'::jsonb,
-       1,
-       'INDEVAL es el depósito central de valores de México: custodia, administración, compensación y liquidación.',
-       2, array['indeval','liquidacion'], 'ativa';
 
--- =====================================================================
--- QUESTÕES DE AMOSTRA (Figura 3 / Matemáticas Financieras)
--- =====================================================================
-with m as (
-  select id from public.modulos where codigo = 'F3-M7' limit 1
-)
-insert into public.questoes (modulo_id, enunciado, alternativas, resposta_correta, explicacao, dificuldade, tags, status)
-select m.id,
-       'Si una inversión de MXN$10,000 paga 8% anual capitalizable mensualmente, ¿cuál es el valor futuro al cabo de 1 año?',
-       '["MXN$10,800.00", "MXN$10,830.00", "MXN$10,829.99", "MXN$10,820.00"]'::jsonb,
-       2,
-       'VF = 10000 × (1 + 0.08/12)^12 ≈ 10,829.99. Capitalización mensual sobre tasa nominal anual.',
-       4, array['interes','capitalizacion','hp17bii'], 'ativa'
-from m
-union all
-select m.id,
-       'La TIR de un proyecto se define como:',
-       '["La tasa que iguala VPN a cero", "La tasa libre de riesgo", "El costo de capital", "La rentabilidad esperada del mercado"]'::jsonb,
-       0,
-       'TIR es la tasa de descuento que hace que el VPN de los flujos sea cero.',
-       3, array['tir','vpn'], 'ativa';
+insert into public.questoes (modulo_id, enunciado, alternativas, resposta_correta, explicacao, dificuldade, tags, status) values
+-- F3-M2: Marco Normativo
+((select id from public.modulos where codigo = 'F3-M2'),
+ '¿Cuál es la autoridad encargada de regular y supervisar a las casas de bolsa en México?',
+ '["Banco de México", "CNBV", "AMIB", "BMV"]'::jsonb,
+ 1,
+ 'La Comisión Nacional Bancaria y de Valores (CNBV) es la autoridad reguladora del mercado de valores y supervisa a casas de bolsa, bolsas y demás participantes.',
+ 2, array['cnbv','regulacion'], 'ativa'),
 
--- =====================================================================
--- QUESTÕES DE AMOSTRA (Figura 3 / Derivados)
--- =====================================================================
-with m as (
-  select id from public.modulos where codigo = 'F3-M6' limit 1
-)
-insert into public.questoes (modulo_id, enunciado, alternativas, resposta_correta, explicacao, dificuldade, tags, status)
-select m.id,
-       'Una opción call otorga al tenedor el derecho a:',
-       '["Comprar el subyacente al strike", "Vender el subyacente al strike", "Recibir dividendos", "Convertir en acciones"]'::jsonb,
-       0,
-       'Call = derecho (no obligación) de comprar el activo subyacente al precio de ejercicio (strike).',
-       2, array['opciones','derivados'], 'ativa'
-from m;
+((select id from public.modulos where codigo = 'F3-M2'),
+ 'Conforme a la Ley del Mercado de Valores, ¿qué es una emisora?',
+ '["Cualquier empresa con accionistas", "Persona moral cuyas acciones cotizan en bolsa", "Casa de bolsa autorizada", "Fondo de inversión"]'::jsonb,
+ 1,
+ 'Una emisora es la persona moral cuyos valores son objeto de oferta pública e inscritos en el Registro Nacional de Valores.',
+ 3, array['emisoras','lmv'], 'ativa'),
+
+((select id from public.modulos where codigo = 'F3-M2'),
+ 'INDEVAL es responsable principalmente de:',
+ '["Emitir CETES", "Custodia y liquidación de valores", "Calificar emisiones", "Supervisar bancos"]'::jsonb,
+ 1,
+ 'INDEVAL es el depósito central de valores de México: custodia, administración, compensación y liquidación.',
+ 2, array['indeval','liquidacion'], 'ativa'),
+
+-- F3-M7: Matemáticas Financieras
+((select id from public.modulos where codigo = 'F3-M7'),
+ 'Si una inversión de MXN$10,000 paga 8% anual capitalizable mensualmente, ¿cuál es el valor futuro al cabo de 1 año?',
+ '["MXN$10,800.00", "MXN$10,830.00", "MXN$10,829.99", "MXN$10,820.00"]'::jsonb,
+ 2,
+ 'VF = 10000 × (1 + 0.08/12)^12 ≈ 10,829.99. Capitalización mensual sobre tasa nominal anual.',
+ 4, array['interes','capitalizacion','hp17bii'], 'ativa'),
+
+((select id from public.modulos where codigo = 'F3-M7'),
+ 'La TIR de un proyecto se define como:',
+ '["La tasa que iguala VPN a cero", "La tasa libre de riesgo", "El costo de capital", "La rentabilidad esperada del mercado"]'::jsonb,
+ 0,
+ 'TIR es la tasa de descuento que hace que el VPN de los flujos sea cero.',
+ 3, array['tir','vpn'], 'ativa'),
+
+-- F3-M6: Derivados
+((select id from public.modulos where codigo = 'F3-M6'),
+ 'Una opción call otorga al tenedor el derecho a:',
+ '["Comprar el subyacente al strike", "Vender el subyacente al strike", "Recibir dividendos", "Convertir en acciones"]'::jsonb,
+ 0,
+ 'Call = derecho (no obligación) de comprar el activo subyacente al precio de ejercicio (strike).',
+ 2, array['opciones','derivados'], 'ativa');
